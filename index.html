@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shnurzy · дизайнер и художник</title>
+<meta name="description" content="shnurzy: сайты, айдентика, логотипы, упаковка, 3D, моушн и монтаж.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,900&family=JetBrains+Mono:wght@500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">К содержимому</a>
+<canvas id="paint" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <nav class="pill" aria-label="Разделы">
+    <a href="#/" data-nav="home">работы</a>
+    <a href="#/about" data-nav="about">обо мне</a>
+  </nav>
+  <div class="bar-right">
+    <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Приостановить анимацию" aria-pressed="false"></button>
+    <a class="tg" id="tg" target="_blank" rel="noopener">telegram</a>
+  </div>
+</header>
+
+<main id="home" tabindex="-1">
+  <h1 class="sr">shnurzy — портфолио дизайнера</h1>
+  <nav class="view-switch" aria-label="Вид портфолио"><a href="#/" aria-current="page">колесо</a><a href="#/grid">сетка</a></nav>
+  <section class="hero">
+    <div class="logo pre" id="logo" role="button" tabindex="0" aria-label="shnurzy, на главную">
+      <span class="sel" id="sel">
+        <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+        <span class="w" id="word">shnurzy</span>
+        <span class="lab" id="logo-label">open for projects</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Работы">
+    <div id="ring"></div>
+    <div class="focus" id="focus" aria-hidden="true">
+      <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+      <span class="lab" id="focus-label"></span>
+    </div>
+    <div class="hub" id="hub">
+      <div class="hub-spin" id="hub-spin" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="hub-path" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text class="frak" id="hub-ring" textLength="514" lengthAdjust="spacing"><textPath href="#hub-path" id="hub-text">portfolio · 2026 · open for projects · portfolio · 2026 · open for projects · </textPath></text></svg></div>
+      <button type="button" id="hub-btn"><span id="hub-arrow" aria-hidden="true">▲</span><b id="hub-name">выбери</b></button>
+    </div>
+  </section>
+</main>
+
+<div id="page" role="main" hidden tabindex="-1"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

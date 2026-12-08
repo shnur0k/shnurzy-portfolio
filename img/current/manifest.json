@@ -1,0 +1,328 @@
+{
+  "renders": [
+    {
+      "original": "бк.jpg",
+      "src": "img/current/renders/00.webp",
+      "folder": "3д"
+    },
+    {
+      "original": "картинка проекта  бк.jpg",
+      "src": "img/current/renders/01.webp",
+      "folder": "3д"
+    },
+    {
+      "original": "картинка проекта мару.jpg",
+      "src": "img/current/renders/02.webp",
+      "folder": "3д"
+    },
+    {
+      "original": "мару анимация 1.mp4",
+      "video": "img/current/renders/03.mp4"
+    },
+    {
+      "original": "мару анимация 2.mp4",
+      "video": "img/current/renders/04.mp4"
+    },
+    {
+      "original": "мару.jpg",
+      "src": "img/current/renders/05.webp",
+      "folder": "3д"
+    }
+  ],
+  "cars": [
+    {
+      "original": "анимация.mp4",
+      "video": "img/current/cars/01.mp4"
+    },
+    {
+      "original": "картинка проекта.jpg",
+      "src": "img/current/cars/02.webp",
+      "folder": "bmw"
+    },
+    {
+      "original": "картинка проекта.jpg",
+      "src": "img/current/cars/04.webp",
+      "folder": "porsh"
+    }
+  ],
+  "posters": [
+    {
+      "original": "плакаты + картинка проекта",
+      "src": "img/current/posters/00.webp",
+      "folder": "Рекламные плакаты + постеры"
+    },
+    {
+      "original": "рекламные плакаты.jpg",
+      "src": "img/current/posters/01.webp",
+      "folder": "Рекламные плакаты + постеры"
+    }
+  ],
+  "fight-book": [
+    {
+      "original": "бойцовский  клуб верстка (копия)1.pdf",
+      "pages": [
+        "img/current/fight-book/page-001.webp",
+        "img/current/fight-book/page-002.webp",
+        "img/current/fight-book/page-003.webp",
+        "img/current/fight-book/page-004.webp",
+        "img/current/fight-book/page-005.webp",
+        "img/current/fight-book/page-006.webp",
+        "img/current/fight-book/page-007.webp",
+        "img/current/fight-book/page-008.webp",
+        "img/current/fight-book/page-009.webp",
+        "img/current/fight-book/page-010.webp",
+        "img/current/fight-book/page-011.webp",
+        "img/current/fight-book/page-012.webp",
+        "img/current/fight-book/page-013.webp",
+        "img/current/fight-book/page-014.webp",
+        "img/current/fight-book/page-015.webp",
+        "img/current/fight-book/page-016.webp",
+        "img/current/fight-book/page-017.webp",
+        "img/current/fight-book/page-018.webp",
+        "img/current/fight-book/page-019.webp",
+        "img/current/fight-book/page-020.webp",
+        "img/current/fight-book/page-021.webp",
+        "img/current/fight-book/page-022.webp",
+        "img/current/fight-book/page-023.webp",
+        "img/current/fight-book/page-024.webp",
+        "img/current/fight-book/page-025.webp",
+        "img/current/fight-book/page-026.webp",
+        "img/current/fight-book/page-027.webp",
+        "img/current/fight-book/page-028.webp",
+        "img/current/fight-book/page-029.webp",
+        "img/current/fight-book/page-030.webp",
+        "img/current/fight-book/page-031.webp",
+        "img/current/fight-book/page-032.webp",
+        "img/current/fight-book/page-033.webp",
+        "img/current/fight-book/page-034.webp",
+        "img/current/fight-book/page-035.webp",
+        "img/current/fight-book/page-036.webp",
+        "img/current/fight-book/page-037.webp",
+        "img/current/fight-book/page-038.webp",
+        "img/current/fight-book/page-039.webp",
+        "img/current/fight-book/page-040.webp",
+        "img/current/fight-book/page-041.webp",
+        "img/current/fight-book/page-042.webp",
+        "img/current/fight-book/page-043.webp",
+        "img/current/fight-book/page-044.webp",
+        "img/current/fight-book/page-045.webp",
+        "img/current/fight-book/page-046.webp",
+        "img/current/fight-book/page-047.webp",
+        "img/current/fight-book/page-048.webp",
+        "img/current/fight-book/page-049.webp",
+        "img/current/fight-book/page-050.webp",
+        "img/current/fight-book/page-051.webp",
+        "img/current/fight-book/page-052.webp",
+        "img/current/fight-book/page-053.webp",
+        "img/current/fight-book/page-054.webp",
+        "img/current/fight-book/page-055.webp",
+        "img/current/fight-book/page-056.webp",
+        "img/current/fight-book/page-057.webp",
+        "img/current/fight-book/page-058.webp",
+        "img/current/fight-book/page-059.webp",
+        "img/current/fight-book/page-060.webp",
+        "img/current/fight-book/page-061.webp",
+        "img/current/fight-book/page-062.webp",
+        "img/current/fight-book/page-063.webp",
+        "img/current/fight-book/page-064.webp"
+      ],
+      "pdf": "img/current/fight-book/book.pdf"
+    },
+    {
+      "original": "картинка проекта",
+      "src": "img/current/fight-book/01.webp",
+      "folder": "книга бойцовкий клуб"
+    }
+  ],
+  "attributes": [
+    {
+      "original": "картинка проекта",
+      "src": "img/current/attributes/00.webp",
+      "folder": "книга учебное пособие"
+    },
+    {
+      "original": "метадычны дапаможнік.pdf",
+      "pages": [
+        "img/current/attributes/page-001.webp",
+        "img/current/attributes/page-002.webp",
+        "img/current/attributes/page-003.webp",
+        "img/current/attributes/page-004.webp",
+        "img/current/attributes/page-005.webp",
+        "img/current/attributes/page-006.webp",
+        "img/current/attributes/page-007.webp",
+        "img/current/attributes/page-008.webp",
+        "img/current/attributes/page-009.webp",
+        "img/current/attributes/page-010.webp",
+        "img/current/attributes/page-011.webp",
+        "img/current/attributes/page-012.webp",
+        "img/current/attributes/page-013.webp",
+        "img/current/attributes/page-014.webp",
+        "img/current/attributes/page-015.webp",
+        "img/current/attributes/page-016.webp",
+        "img/current/attributes/page-017.webp",
+        "img/current/attributes/page-018.webp",
+        "img/current/attributes/page-019.webp",
+        "img/current/attributes/page-020.webp",
+        "img/current/attributes/page-021.webp",
+        "img/current/attributes/page-022.webp",
+        "img/current/attributes/page-023.webp",
+        "img/current/attributes/page-024.webp"
+      ],
+      "pdf": "img/current/attributes/book.pdf"
+    }
+  ],
+  "clients": [
+    {
+      "original": "1@4x.png",
+      "src": "img/current/clients/00.webp",
+      "folder": "лого компаний с кем я работал"
+    },
+    {
+      "original": "Artboard 2@4x.png",
+      "src": "img/current/clients/01.webp",
+      "folder": "лого компаний с кем я работал"
+    },
+    {
+      "original": "Artboard 6@4x.png",
+      "src": "img/current/clients/02.webp",
+      "folder": "лого компаний с кем я работал"
+    },
+    {
+      "original": "Artboard 7@4x.png",
+      "src": "img/current/clients/03.webp",
+      "folder": "лого компаний с кем я работал"
+    }
+  ],
+  "signs": [
+    {
+      "original": "6.jpg",
+      "src": "img/current/signs/00.webp",
+      "folder": "логотипы и знаки-индексы"
+    },
+    {
+      "original": "7.jpg",
+      "src": "img/current/signs/01.webp",
+      "folder": "логотипы и знаки-индексы"
+    }
+  ],
+  "covers": [
+    {
+      "original": "картинка проекта.jpg",
+      "src": "img/current/covers/00.webp",
+      "folder": "обложки сузыкальных альбомов"
+    },
+    {
+      "original": "обложки.jpg",
+      "src": "img/current/covers/01.webp",
+      "folder": "обложки сузыкальных альбомов"
+    }
+  ],
+  "maru-site": [
+    {
+      "original": "картинка проекта",
+      "src": "img/current/maru-site/00.webp",
+      "folder": "сайт maru"
+    },
+    {
+      "original": "сайт.jpg",
+      "src": "img/current/maru-site/01.webp",
+      "folder": "сайт maru"
+    }
+  ],
+  "kreader": [
+    {
+      "original": "Artboard 1@4x.png",
+      "src": "img/current/kreader/00.webp",
+      "folder": "фирменный стиль kreader"
+    },
+    {
+      "original": "Artboard 2@4x.png",
+      "src": "img/current/kreader/01.webp",
+      "folder": "фирменный стиль kreader"
+    },
+    {
+      "original": "Artboard 3@4x.png",
+      "src": "img/current/kreader/02.webp",
+      "folder": "фирменный стиль kreader"
+    },
+    {
+      "original": "Artboard 4@4x.png",
+      "src": "img/current/kreader/03.webp",
+      "folder": "фирменный стиль kreader"
+    },
+    {
+      "original": "Artboard 5@4x.png",
+      "src": "img/current/kreader/04.webp",
+      "folder": "фирменный стиль kreader"
+    },
+    {
+      "original": "Artboard 6@4x.png",
+      "src": "img/current/kreader/05.webp",
+      "folder": "фирменный стиль kreader"
+    }
+  ],
+  "maru": [
+    {
+      "original": "maru behance-01.jpg",
+      "src": "img/current/maru/00.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-02.jpg",
+      "src": "img/current/maru/01.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-03.jpg",
+      "src": "img/current/maru/02.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-04.jpg",
+      "src": "img/current/maru/03.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-05.jpg",
+      "src": "img/current/maru/04.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-06.jpg",
+      "src": "img/current/maru/05.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-07.jpg",
+      "src": "img/current/maru/06.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-08.jpg",
+      "src": "img/current/maru/07.webp",
+      "folder": "фирменный стиль maru"
+    },
+    {
+      "original": "maru behance-09.jpg",
+      "src": "img/current/maru/08.webp",
+      "folder": "фирменный стиль maru"
+    }
+  ],
+  "impulse": [
+    {
+      "original": "1 печать бренд-1.jpg",
+      "src": "img/current/impulse/00.webp",
+      "folder": "фирменный стиль ИМПУЛЬС"
+    },
+    {
+      "original": "1 печать бренд-2.jpg",
+      "src": "img/current/impulse/01.webp",
+      "folder": "фирменный стиль ИМПУЛЬС"
+    },
+    {
+      "original": "картинка проекта.png",
+      "src": "img/current/impulse/02.webp",
+      "folder": "фирменный стиль ИМПУЛЬС"
+    }
+  ]
+}

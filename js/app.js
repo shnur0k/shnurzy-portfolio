@@ -1,4 +1,4 @@
-import { DIRECTIONS, LOGO_LABEL, LINKS, SERVICES, ABOUT } from "./data.js";
+import { DIRECTIONS, LOGO_LABEL, LINKS, SERVICES, ABOUT } from "./data.js?v=works-only-1";
 import { startGradient } from "./gradient.js";
 
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -196,21 +196,20 @@ function goDirection(dir, animate = true) {
   busy = true; W_.level = 1; W_.dir = dir;
   hubName.textContent = "все"; hubArrow.innerHTML = icon("left"); $("hub-ring").classList.remove("frak"); $("hub-ring").removeAttribute("textLength"); $("hub-text").textContent = `${dir.code} · ${dir.name.toLowerCase()} · ${dir.code} · ${dir.name.toLowerCase()} · `;
   setTarget(chosen.idx, true);
-  const others = W_.cards.filter((c) => c !== chosen);
+  const others = [...W_.cards];
   others.forEach((c, i) => {
     c.leaving = true; c.flyDir = Math.sign(wrap(c.idx)) || 1;
     tween(520, (p) => { c.fly = inCubic(p); }, null, animate ? Math.abs(wrap(c.idx)) * 28 : 0);
   });
   const finish = () => {
     others.forEach((c) => c.el.remove());
-    // выбранная карточка становится нулём, работы расходятся из её боков в обе стороны
-    const works = dir.works, left = Math.floor(works.length / 2);
-    chosen.idx = 0; chosen.leaving = false; chosen.label = `${dir.name.toLowerCase()} · назад ко всем`; chosen.isDir = true; chosen.fly = 0;
+    // Внутри направления остаются только работы; первая находится в центре.
+    const works = dir.works;
     W_.loop = false; W_.pos = 0; W_.target = 0; W_.vel = 0;
-    W_.min = -left; W_.max = works.length - left;
-    const list = [chosen];
+    W_.min = 0; W_.max = works.length - 1;
+    const list = [];
     works.forEach((w, i) => {
-      const idx = i < left ? i - left : i - left + 1;
+      const idx = i;
       const c = {
         el: makeCard(coverHTML(w, dir.code, w.year), w.tone, `Работа: ${w.title}`, !!w.cover),
         idx, work: w, dir, fly: 0, spawn: 1, opacity: 0, label: `${dir.code} · ${w.title.toLowerCase()}`,
@@ -226,7 +225,7 @@ function goDirection(dir, animate = true) {
 function goWheel(animate = true) {
   if (W_.level === 0 || busy) return;
   busy = true;
-  const chosen = W_.cards.find((c) => c.isDir), dir = W_.dir;
+  const dir = W_.dir;
   const works = W_.cards.filter((c) => c.work);
   setTarget(0, true);
   works.forEach((c) => tween(340, (p) => { c.spawn = inCubic(p); c.opacity = 1 - clamp((p - .6) / .4, 0, 1); }));
@@ -234,11 +233,10 @@ function goWheel(animate = true) {
     works.forEach((c) => c.el.remove());
     const at = DIRECTIONS.indexOf(dir);
     const cards = DIRECTIONS.map((d, i) => {
-      if (d === dir) { chosen.idx = i; chosen.isDir = false; chosen.label = dirLabel(d); return chosen; }
       return { el: makeCard(coverHTML(d), d.tone, `Направление: ${d.name}`, !!d.cover), idx: i, dir: d, fly: 1, spawn: 0, opacity: 1, flyDir: 1, label: dirLabel(d) };
     });
     W_.cards = cards; W_.loop = true; W_.n = DIRECTIONS.length; W_.pos = at; W_.target = at; W_.vel = 0; W_.level = 0; W_.dir = null;
-    cards.forEach((c) => { if (c !== chosen) { c.flyDir = Math.sign(wrap(c.idx)) || 1; tween(560, (p) => { c.fly = 1 - outCubic(p); }, null, Math.abs(wrap(c.idx)) * 34); } });
+    cards.forEach((c) => { c.flyDir = Math.sign(wrap(c.idx)) || 1; tween(animate ? 560 : 1, (p) => { c.fly = 1 - outCubic(p); }, null, animate ? Math.abs(wrap(c.idx)) * 34 : 0); });
     // фрактура уже моноширинного шрифта, поэтому на главной две полные фразы растягиваются ровно на весь круг
     hubName.textContent = "выбери"; hubArrow.textContent = "▲"; $("hub-ring").classList.add("frak"); $("hub-ring").setAttribute("textLength", "514"); $("hub-text").textContent = "portfolio · 2026 · open for projects · portfolio · 2026 · open for projects · ";
     tween(animate ? 720 : 1, () => {}, () => { busy = false; });
@@ -468,7 +466,10 @@ function workHTML(dir, w) {
   const renderBoards = (items) => items.map((b, n) => b.video
     ? `<figure class="board"><video src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} controls muted loop playsinline preload="metadata" aria-label="${esc(w.title)}, видео"></video></figure>`
     : `<figure class="board"><img src="${esc(b.src)}" alt="${esc(w.title)}, артборд ${n + 1}" loading="lazy" decoding="async"></figure>`).join("");
-  const boards = renderBoards(w.boards);
+  const isBrandbook = b => w.id === "maru" && b.src?.startsWith("img/behance/maru-book/");
+  const boards = renderBoards(w.boards.filter(b => !isBrandbook(b)));
+  const brandbookBoards = w.boards.filter(isBrandbook);
+  const brandbook = brandbookBoards.length ? `<div class="boards grid brandbook-grid" aria-label="Страницы брендбука Maru">${renderBoards(brandbookBoards)}</div>` : "";
   const sections = (w.sections || []).map((section, i) => `<section class="case-section" id="chapter-${i}"><header><h2>${esc(section.title)}</h2><p>${esc(section.text)}</p></header><div class="boards${section.grid ? " grid" : ""}">${renderBoards(section.boards)}</div></section>`).join("");
   const meta = [["бренд", w.client], ["год", w.year], ["роль", w.role]].filter((m) => m[1]).map((m) => `<span><b>${m[0]}</b> ${esc(m[1])}</span>`).join("");
   const hero = w.hero || w.cover;
@@ -492,7 +493,7 @@ function workHTML(dir, w) {
         <article><span>03</span><div><h2>Результат</h2><p>${esc(w.result)}</p></div></article>
       </section>
       ${w.book ? bookHTML(w.book) : ""}
-      <section class="boards${w.grid ? " grid" : ""}" id="boards">${boards}</section>${sections}
+      <section class="boards${w.grid ? " grid" : ""}" id="boards">${boards}</section>${brandbook}${sections}
     </div>
     <section class="cta">
       <div class="cta-in">

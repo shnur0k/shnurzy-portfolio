@@ -191,11 +191,13 @@ Object.assign(KREADER_LOGO, {"cover": "img/current/kreader/00.webp", "hero": "im
 // Maru: один проект, материалы сгруппированы без повторяющихся изображений.
 const MARU_CASE = {
   ...MARU_ID,
+  cover: "img/behance/maru/01.webp",
+  hero: "img/behance/maru/01.webp",
   role: "айдентика, упаковка, сайт, 3D и анимация",
   result: "Единая система бренда: логотип, фирменные носители и упаковка, дизайн сайта, брендбук, 3D-визуализации и анимация.",
   boards: [],
   sections: [
-    {title: "Айдентика и логотип", text: MARU_ID.idea, boards: MARU_ID.boards.filter(b => !MARU_PACK.boards.some(p => p.src === b.src))},
+    {title: "Айдентика и логотип", text: MARU_ID.idea, boards: [{src: "img/behance/maru/01.webp"}, ...MARU_ID.boards.filter(b => b.src !== "img/current/maru/01.webp" && !MARU_PACK.boards.some(p => p.src === b.src))]},
     {title: "Упаковка", text: MARU_PACK.result, boards: MARU_PACK.boards},
     {title: "Сайт", text: MARU_SITE.idea, boards: MARU_SITE.boards},
     {title: "3D и анимация", text: MARU_3D.idea, boards: MARU_3D.boards},
@@ -213,7 +215,7 @@ const uniqueBoards = (...groups) => {
   });
 };
 const KREADER_CASE = {
-  ...KREADER, role: "логотип и айдентика", boards: [],
+  ...KREADER, hero: "img/current/kreader/01.webp", cover: "img/current/kreader/01.webp", role: "логотип и айдентика", boards: [],
   sections: [
     {title: "Логотип", text: KREADER_LOGO.idea, boards: uniqueBoards(KREADER_LOGO.boards)},
     {title: "Визуальная система", text: KREADER.result, boards: KREADER.boards.filter(b => !KREADER_LOGO.boards.some(l => l.src === b.src))},
@@ -240,12 +242,25 @@ const CARS_CASE = {
 };
 
 export const DIRECTIONS = [
-  { id: "identity", name: "Брендинг", code: "brand", tone: "ink", works: [MARU_CASE, KREADER_CASE, IMPULSE_CASE, SIGNS] },
+  { id: "identity", name: "Брендинг", code: "brand", tone: "ink", works: [MARU_CASE, KREADER_CASE, IMPULSE_CASE] },
   { id: "web", name: "Сайты и приложения", code: "web", tone: "red", works: [KGYM] },
   { id: "3d", name: "3D и анимация", code: "3d", tone: "ink", works: [CARS_CASE] },
   { id: "layout", name: "Книги и издания", code: "books", tone: "paper", works: [FIGHT_CASE, ATTRIBUTES] },
   { id: "posters", name: "Графика и постеры", code: "print", tone: "red", works: [COVERS, POSTERS] },
 ];
+
+// В кейсе показываем одну непрерывную галерею без повторных презентаций.
+const redundantMaruBoards = new Set([
+  "img/current/maru/08.webp", // экраны сайта уже представлены полным листом
+  ...Array.from({length: 12}, (_, i) => `img/behance/maru-book/${String(i + 15).padStart(2, "0")}.webp`),
+]);
+for (const direction of DIRECTIONS) {
+  for (const work of direction.works) {
+    work.boards = uniqueBoards(work.boards, ...(work.sections || []).map(section => section.boards))
+      .filter(board => work.id !== "maru" || !redundantMaruBoards.has(board.src));
+    delete work.sections;
+  }
+}
 
 export const LOGO_LABEL = "open for projects";
 
